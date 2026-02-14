@@ -1,0 +1,295 @@
+/* ===== Reset & Base ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: monospace;
+}
+
+
+/* Body & Matrix */
+
+body {
+    background: black;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+#matrix {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+}
+
+
+/* Container */
+
+.container {
+    width: 420px;
+    max-width: 92%;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+
+/* Header & Avatar */
+
+.header {
+    margin-bottom: 28px;
+}
+
+.avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    margin: 0 auto 14px;
+    position: relative;
+    overflow: visible;
+    /* make sure RGB ring shows outside */
+    background: #111;
+}
+
+
+/* RGB Ring */
+
+.avatar::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    /* thickness of RGB ring */
+    border-radius: 50%;
+    background: linear-gradient(90deg, red, lime, blue, red);
+    background-size: 300% 100%;
+    animation: rgbRun 2s linear infinite;
+    z-index: -1;
+}
+
+
+/* Profile Image inside avatar */
+
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    /* ensures the image covers the circle without stretching */
+    display: block;
+}
+
+
+/* Text */
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 6px;
+    letter-spacing: 3px
+}
+
+.subtitle {
+    font-size: 16px;
+    color: #aaaaaa;
+    opacity: 0.85;
+}
+
+.p {
+    text-align: center;
+    font-size: 18px;
+    color: #aaaaaa;
+}
+
+
+/* ===== Cards ===== */
+
+.card {
+    position: relative;
+    display: block;
+    text-decoration: none;
+    color: white;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+    background: rgba(10, 10, 10, 1);
+    overflow: hidden;
+    text-align: left;
+    transition: 0.25s ease;
+    z-index: 1;
+    /* Smooth run-up entrance animation */
+    animation: smoothUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+
+/* Stagger cards for sequential appearance */
+
+.card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.card:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.card:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+.card:nth-child(6) {
+    animation-delay: 0.6s;
+}
+
+
+/* RGB Border */
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(90deg, red, lime, blue, red);
+    background-size: 300% 100%;
+    animation: rgbRun 2s linear infinite;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    z-index: -1;
+}
+
+
+/* Card hover */
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 22px rgba(0, 255, 136, 0.25);
+}
+
+
+/* Card content */
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+}
+
+.label i {
+    color: gray;
+    width: 20px;
+    text-align: center;
+}
+
+.desc {
+    color: #aaaaaa;
+    opacity: 0.6;
+    font-size: 16px;
+    margin-top: 4px;
+}
+
+.arrow {
+    color: #aaaaaa;
+    font-size: 18px;
+}
+
+
+/* Footer */
+
+.footer {
+    margin-top: 10px;
+    font-size: 16px;
+    color: #ffffff;
+    opacity: 0.6;
+}
+
+
+/* ===== Animations ===== */
+
+@keyframes rgbRun {
+    from {
+        background-position: 0% 0;
+    }
+    to {
+        background-position: 300% 0;
+    }
+}
+
+
+/* Smooth run-up animation */
+
+@keyframes smoothUp {
+    0% {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+    50% {
+        opacity: 0.6;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ===== Responsive ===== */
+
+@media (max-width: 1024px) {
+    .container {
+        width: 460px;
+    }
+    .avatar {
+        width: 100px;
+        height: 100px;
+    }
+    .card {
+        padding: 16px;
+    }
+    h1 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: 95%;
+    }
+    .avatar {
+        width: 80px;
+        height: 80px;
+    }
+    .card {
+        padding: 14px;
+        margin-bottom: 12px;
+    }
+    .label {
+        font-size: 16px;
+    }
+    h1 {
+        font-size: 18px;
+    }
+    .subtitle {
+        font-size: 14px;
+    }
+    .footer {
+        font-size: 13px;
+    }
+}
